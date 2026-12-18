@@ -149,4 +149,4 @@ def test_render_mock_dashboards_and_kindle_format(tmp_path: Path) -> None:
         ccw = rotate_for_kindle(src, "ccw")
         assert cw.size == (758, 1024) and cw.mode == "L"
         assert ccw.size == (758, 1024) and ccw.mode == "L"
-        assert list(cw.getdata())[:200] != list(ccw.getdata())[:200]
+        assert cw.tobytes() != ccw.tobytes()
