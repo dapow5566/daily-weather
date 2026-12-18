@@ -1,0 +1,34 @@
+{
+    "items": [
+        {
+            "name": "Weather Dashboard (天氣看板)",
+            "priority": 1,
+            "items": [
+                {
+                    "name": "啟動每日自動更新看板 (Start Daemon)",
+                    "priority": 1,
+                    "action": "sh /mnt/us/weather/weather_daemon.sh &",
+                    "exitmenu": true
+                },
+                {
+                    "name": "單次立即更新測試 (Update Once)",
+                    "priority": 2,
+                    "action": "sh /mnt/us/weather/weather_once.sh",
+                    "exitmenu": false
+                },
+                {
+                    "name": "60 秒休眠喚醒測試 (60s RTC Test)",
+                    "priority": 3,
+                    "action": "sh /mnt/us/weather/weather_daemon.sh --test-sleep 60 &",
+                    "exitmenu": true
+                },
+                {
+                    "name": "停止看板並恢復原生介面 (Stop)",
+                    "priority": 4,
+                    "action": "sh /mnt/us/weather/weather_stop.sh",
+                    "exitmenu": true
+                }
+            ]
+        }
+    ]
+}

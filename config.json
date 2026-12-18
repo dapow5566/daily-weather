@@ -1,0 +1,25 @@
+{
+  "location": {
+    "name": "台中市南屯區",
+    "latitude": 24.1381,
+    "longitude": 120.6423,
+    "timezone": "Asia/Taipei",
+    "alert_keywords": ["臺中市", "台中市", "南屯區"]
+  },
+  "display": {
+    "width": 1024,
+    "height": 758,
+    "rotate_for_kindle": "ccw",
+    "show_aqi": true,
+    "show_uv": true,
+    "show_lunar": true,
+    "show_moon_phase": true,
+    "show_advice": true,
+    "show_alerts": true,
+    "show_calendar": true,
+    "max_calendar_events": 4
+  },
+  "schedule": {
+    "times": ["06:30", "18:30"]
+  }
+}
