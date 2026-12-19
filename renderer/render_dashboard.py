@@ -622,6 +622,23 @@ def write_preview_html(output_dir: Path, location_name: str, updated_at: datetim
       padding: 0 16px;
       text-align: center;
     }}
+    .nav {{
+      margin-bottom: 16px;
+      font-size: 15px;
+    }}
+    .nav a {{
+      margin: 0 10px;
+      color: #111;
+      text-decoration: none;
+      padding: 6px 14px;
+      border: 1px solid #333;
+      border-radius: 6px;
+      background: #fff;
+    }}
+    .nav a.active {{
+      background: #111;
+      color: #fff;
+    }}
     .card {{
       background: #fff;
       padding: 16px;
@@ -644,6 +661,10 @@ def write_preview_html(output_dir: Path, location_name: str, updated_at: datetim
   </style>
 </head>
 <body>
+  <div class="nav">
+    <a href="index.html" class="active">天氣看板</a>
+    <a href="stock.html">台股收盤看板</a>
+  </div>
   <h2>{location_name} — Kindle PW2 電子紙天氣看板預覽</h2>
   <div class="card">
     <img src="dashboard_preview.png" alt="Kindle Weather Dashboard Preview" />
