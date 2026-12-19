@@ -1,10 +1,12 @@
-name: Update Kindle Weather Dashboard
+name: Update Kindle Weather & Stock Dashboard
 
 on:
   schedule:
-    # 台灣時間 (UTC+8) 每日 06:15 與 18:15 自動更新並發佈圖片
+    # 台灣時間 (UTC+8) 每日 06:15 與 18:15（天氣＋台股同步發佈）
     - cron: "15 22 * * *"
     - cron: "15 10 * * *"
+    # 台灣時間 (UTC+8) 週一至週五 14:30（台股每日收盤資訊更新）
+    - cron: "30 6 * * 1-5"
   workflow_dispatch:
   push:
     branches:
@@ -59,6 +61,9 @@ jobs:
         env:
           GCAL_ICS_URL: ${{ secrets.GCAL_ICS_URL }}
         run: python -m renderer.render_dashboard
+
+      - name: Render Taiwan stock dashboard PNGs
+        run: python -m renderer.render_stocks
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
